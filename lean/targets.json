@@ -24,6 +24,30 @@
           "value": "这个问题考察各顶点的距离之和能在多大程度上反映图自同构群的顶点轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness entails a vertex exists. A singleton satisfies the premise with a zero distance sum and admits the identity automorphism. Ordered pairs include the diagonal throughout.",
+        "correspondence": {
+          "conclusion": "For every ordered pair of vertices there exists an adjacency-preserving graph automorphism that sends the first vertex to the second.",
+          "correspondence": "Numbering the vertices by a finite ordinal preserves connectedness, shortest paths, the full sum, and the automorphism action. The universal weak comparison is equivalent to every vertex attaining the minimum.",
+          "definitions": "The distance between two vertices is the number of edges in a shortest path. A median vertex minimizes the sum of these distances over the full vertex set. Vertex transitivity is transitivity of the graph automorphism action.",
+          "hypotheses": "The Lean target assumes a connected simple graph on a finite vertex set and compares the sum at every vertex against the sum at every other vertex. This asserts that all vertices minimize the distance sum.",
+          "reviewer": "site-review-GyiPqd3J6zrIYHXvFg7DZMrzVEq-mltlJmlDenSCSIU",
+          "scope": "Pandey and Patra pose the median-to-transitivity direction as Question Two dot Eight. The preceding theorem in the preprint proves transitivity implies full median.",
+          "source_statement": "Question Two dot Eight on page three asks whether a connected graph whose median is its entire vertex set is vertex transitive. The introductory graph convention supplies finiteness, simplicity and undirectedness."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses simple graphs, connectedness, graph distance, the finite universe sum and simple graph isomorphisms.",
+        "domains": "The natural-number order ranges over all finite sizes. Symmetric irreflexive adjacency expresses simplicity and undirectedness, while connectedness expresses the remaining graph condition.",
+        "evidence": {
+          "audit_sha256": "4e27f1c94142e9accd4f188ac06534f7311319e1bfce4260ee5c4281dc3bcf76",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6bcae83ee6ca56e6128eda11219bd86bf2207aac996a6e42fa935270a516002c"
+        },
+        "nonvacuity": "For a singleton and for a complete graph with at least two vertices, every vertex has the same distance sum and the connectedness and median premises both hold.",
+        "preparer": "site-publication-6a767eef4133b969341d65141ff5dee4ffaf58aa",
+        "reviewer": "site-review-GyiPqd3J6zrIYHXvFg7DZMrzVEq-mltlJmlDenSCSIU",
+        "source_sha256": "c0e31b1121169a47e3f01a25c181b464a66eebdffc13c4a2cd929a673af45d5e",
+        "target_digest": "e857eb8a6f3a87591542353ad3fda59fa6e1e34d4077badb91966b90f842e4ff"
+      },
       "source": {
         "authors": [
           "Dinesh Pandey",
@@ -35,7 +59,7 @@
         "revision": "6a767eef4133b969341d65141ff5dee4ffaf58aa",
         "sha256": "c0e31b1121169a47e3f01a25c181b464a66eebdffc13c4a2cd929a673af45d5e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e857eb8a6f3a87591542353ad3fda59fa6e1e34d4077badb91966b90f842e4ff"
     }
   }
