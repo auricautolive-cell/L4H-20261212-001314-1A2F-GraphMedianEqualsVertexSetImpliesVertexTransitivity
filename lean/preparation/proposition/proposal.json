@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite, simple, connected, undirected graph.",
+      "id": "finite-connected-graph",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $v\\in V(G)$, set $D_G(v)=\\sum_{u\\in V(G)}d_G(v,u)$, where $d_G$ is the graph distance.",
+      "id": "distance-sum",
+      "lean_fragment": "Finset.univ.sum (fun u : Fin n => G.dist v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distance is the number of edges in a shortest path. The sum runs over the entire vertex set, including the zero term $d_G(v,v)=0$.",
+      "id": "shortest-path-and-diagonal",
+      "lean_fragment": "Finset.univ.sum (fun u : Fin n => G.dist v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M(G)$ be the set of all vertices at which $D_G$ attains its minimum.\n\nIf $M(G)=V(G)$,",
+      "id": "full-median",
+      "lean_fragment": "    (∀ v w : Fin n,\n      Finset.univ.sum (fun u : Fin n => G.dist v u) ≤\n        Finset.univ.sum (fun u : Fin n => G.dist w u)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $M(G)=V(G)$, must $G$ be vertex-transitive? That is, for every $v,w\\in V(G)$, must there exist a graph automorphism $\\sigma$ with $\\sigma(v)=w$?",
+      "id": "vertex-transitivity",
+      "lean_fragment": "∀ v w : Fin n, ∃ σ : SimpleGraph.Iso G G, σ v = w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6a767eef4133b969341d65141ff5dee4ffaf58aa",
+  "reading": {
+    "en": {
+      "contribution": "The target quantifies over all finite connected simple undirected graphs and expresses the median condition as a comparison of full distance sums for every ordered pair. It asks for an automorphism carrying the first vertex of each pair to the second.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra pose Question Two dot Eight on page three of their 2021 preprint. They credit Ore with the graph median definition and cite Zelinka for its agreement with the centroid on trees.",
+      "motivation": "The median records where the sum of shortest path distances is smallest. The authors ask whether equal distance sums at every vertex force a single orbit under graph automorphisms.",
+      "statement": "Let $G$ be any finite, simple, connected, undirected graph. For each $v\\in V(G)$, set $D_G(v)=\\sum_{u\\in V(G)}d_G(v,u)$, where $d_G$ is the graph distance. Let $M(G)$ be the set of all vertices at which $D_G$ attains its minimum.\n\nIf $M(G)=V(G)$, must $G$ be vertex-transitive? That is, for every $v,w\\in V(G)$, must there exist a graph automorphism $\\sigma$ with $\\sigma(v)=w$?",
+      "title": "Must a graph whose vertices are all median vertices be vertex-transitive?"
+    },
+    "zh": {
+      "contribution": "冻结目标遍历所有有限简单连通无向图，以任意有序顶点对之间的全顶点距离和比较表达中位集条件，并询问每对顶点是否都能由某个图自同构从第一点送到第二点。",
+      "credit": "Dinesh Pandey 和 Kamal Lochan Patra 在二〇二一年预印本第三页的第二点八问中提出该问题。他们将图的中位集定义归功于 Ore，并引述 Zelinka 关于树的中位集与重心相同的结果。",
+      "motivation": "图的中位集由到所有顶点的最短路径距离之和最小的顶点组成。作者问，当每个顶点的距离和相等时，图的自同构群是否只有一个顶点轨道。",
+      "statement": "设 $G$ 为任意有限简单连通无向图。对每个 $v\\in V(G)$，令 $D_G(v)=\\sum_{u\\in V(G)}d_G(v,u)$，其中 $d_G$ 是图距离。令 $M(G)$ 为使 $D_G$ 取得最小值的全部顶点组成的集合。\n\n若 $M(G)=V(G)$，则 $G$ 是否顶点传递？也就是说，对任意 $v,w\\in V(G)$，是否都存在图自同构 $\\sigma$ 使得 $\\sigma(v)=w$？",
+      "title": "若连通图的每个顶点都是中位顶点，它是否顶点传递？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001314-1A2F-GraphMedianEqualsVertexSetImpliesVertexTransitivity",
+  "review_scope": {
+    "boundary_cases": "Connectedness entails a vertex exists. A singleton satisfies the premise with a zero distance sum and admits the identity automorphism. Ordered pairs include the diagonal throughout.",
+    "correspondence": {
+      "conclusion": "For every ordered pair of vertices there exists an adjacency-preserving graph automorphism that sends the first vertex to the second.",
+      "correspondence": "Numbering the vertices by a finite ordinal preserves connectedness, shortest paths, the full sum, and the automorphism action. The universal weak comparison is equivalent to every vertex attaining the minimum.",
+      "definitions": "The distance between two vertices is the number of edges in a shortest path. A median vertex minimizes the sum of these distances over the full vertex set. Vertex transitivity is transitivity of the graph automorphism action.",
+      "hypotheses": "The Lean target assumes a connected simple graph on a finite vertex set and compares the sum at every vertex against the sum at every other vertex. This asserts that all vertices minimize the distance sum.",
+      "reviewer": "site-review-GyiPqd3J6zrIYHXvFg7DZMrzVEq-mltlJmlDenSCSIU",
+      "scope": "Pandey and Patra pose the median-to-transitivity direction as Question Two dot Eight. The preceding theorem in the preprint proves transitivity implies full median.",
+      "source_statement": "Question Two dot Eight on page three asks whether a connected graph whose median is its entire vertex set is vertex transitive. The introductory graph convention supplies finiteness, simplicity and undirectedness."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses simple graphs, connectedness, graph distance, the finite universe sum and simple graph isomorphisms.",
+    "domains": "The natural-number order ranges over all finite sizes. Symmetric irreflexive adjacency expresses simplicity and undirectedness, while connectedness expresses the remaining graph condition.",
+    "nonvacuity": "For a singleton and for a complete graph with at least two vertices, every vertex has the same distance sum and the connectedness and median premises both hold.",
+    "preparer": "site-publication-6a767eef4133b969341d65141ff5dee4ffaf58aa",
+    "reviewer": "site-review-GyiPqd3J6zrIYHXvFg7DZMrzVEq-mltlJmlDenSCSIU",
+    "source_sha256": "c0e31b1121169a47e3f01a25c181b464a66eebdffc13c4a2cd929a673af45d5e",
+    "target_digest": "e857eb8a6f3a87591542353ad3fda59fa6e1e34d4077badb91966b90f842e4ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "Question Two dot Eight on page Three, in the subsection on the median of a graph.",
+    "path": "README.md",
+    "prior_credit": "Pandey and Patra ask the question in the cited paper. In the same subsection they credit Ore with defining the graph median and cite Zelinka for its agreement with the centroid on trees.",
+    "revision": "6a767eef4133b969341d65141ff5dee4ffaf58aa",
+    "sha256": "c0e31b1121169a47e3f01a25c181b464a66eebdffc13c4a2cd929a673af45d5e"
+  },
+  "source_digest": "c0e31b1121169a47e3f01a25c181b464a66eebdffc13c4a2cd929a673af45d5e",
+  "sources": {
+    "README.md": {
+      "sha256": "c0e31b1121169a47e3f01a25c181b464a66eebdffc13c4a2cd929a673af45d5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →\n    (∀ v w : Fin n,\n      Finset.univ.sum (fun u : Fin n => G.dist v u) ≤\n        Finset.univ.sum (fun u : Fin n => G.dist w u)) →\n    ∀ v w : Fin n, ∃ σ : SimpleGraph.Iso G G, σ v = w\n",
+    "state": "preparing",
+    "target_digest": "e857eb8a6f3a87591542353ad3fda59fa6e1e34d4077badb91966b90f842e4ff"
+  },
+  "target_id": "proposition"
+}
