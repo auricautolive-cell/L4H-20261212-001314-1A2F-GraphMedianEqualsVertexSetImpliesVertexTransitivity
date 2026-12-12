@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001314-1A2F-GraphMedianEqualsVertexSetImpliesVertexTransitivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite, simple, connected, undirected graph. For each $v\\in V(G)$, set $D_G(v)=\\sum_{u\\in V(G)}d_G(v,u)$, where $d_G$ is the graph distance. Let $M(G)$ be the set of all vertices at which $D_G$ attains its minimum.\n\nIf $M(G)=V(G)$, must $G$ be vertex-transitive? That is, for every $v,w\\in V(G)$, must there exist a graph automorphism $\\sigma$ with $\\sigma(v)=w$?",
+          "title": "Must a graph whose vertices are all median vertices be vertex-transitive?",
+          "value": "The question asks how much the distance sums at individual vertices reveal about the orbits of the graph automorphism group."
+        },
+        "zh": {
+          "statement": "设 $G$ 为任意有限简单连通无向图。对每个 $v\\in V(G)$，令 $D_G(v)=\\sum_{u\\in V(G)}d_G(v,u)$，其中 $d_G$ 是图距离。令 $M(G)$ 为使 $D_G$ 取得最小值的全部顶点组成的集合。\n\n若 $M(G)=V(G)$，则 $G$ 是否顶点传递？也就是说，对任意 $v,w\\in V(G)$，是否都存在图自同构 $\\sigma$ 使得 $\\sigma(v)=w$？",
+          "title": "若连通图的每个顶点都是中位顶点，它是否顶点传递？",
+          "value": "这个问题考察各顶点的距离之和能在多大程度上反映图自同构群的顶点轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "Question Two dot Eight on page Three, in the subsection on the median of a graph.",
+        "path": "README.md",
+        "prior_credit": "Pandey and Patra ask the question in the cited paper. In the same subsection they credit Ore with defining the graph median and cite Zelinka for its agreement with the centroid on trees.",
+        "revision": "6a767eef4133b969341d65141ff5dee4ffaf58aa",
+        "sha256": "c0e31b1121169a47e3f01a25c181b464a66eebdffc13c4a2cd929a673af45d5e"
+      },
+      "state": "preparing",
+      "target_digest": "e857eb8a6f3a87591542353ad3fda59fa6e1e34d4077badb91966b90f842e4ff"
+    }
+  }
 }
